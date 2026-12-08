@@ -1,0 +1,16 @@
+-- Create these measures in Power BI (Modeling > New measure).
+
+Total Audit Events =
+COUNTROWS('audit_logs_last_month')
+
+Failed Audit Events =
+CALCULATE(
+    COUNTROWS('audit_logs_last_month'),
+    'audit_logs_last_month'[RETURN_CODE] <> 0
+)
+
+Distinct Audited Users =
+DISTINCTCOUNT('audit_logs_last_month'[DBUSERNAME])
+
+Failure Rate =
+DIVIDE([Failed Audit Events], [Total Audit Events], 0)
